@@ -1,0 +1,37 @@
+---
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or site.titulo }}</title>
+    <meta name="description" content="{{ description or site.descripcion }}">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="icon" href="/assets/img/favicon.png">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="/"><strong>{{ site.titulo }}</strong></a>
+        <nav>
+          <ul>
+            {% for item in site.nav %}
+            <li><a href="{{ item.url }}">{{ item.titulo }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        {{ content | safe }}
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>&copy; {{ site.autor }} — Contenido informativo. <!-- Ajusta el aviso legal/privacidad --></p>
+      </div>
+    </footer>
+  </body>
+</html>

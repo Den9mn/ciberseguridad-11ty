@@ -1,0 +1,24 @@
+{
+  "titulo": "Formación en Ciberseguridad en España",
+  "descripcion": "Directorio de cursos, centros y recursos para formarte en ciberseguridad en España.",
+  "autor": "Tu Organización",
+  "baseUrl": "https://tu-dominio.es",
+  "nav": [
+    {
+      "titulo": "Inicio",
+      "url": "/"
+    },
+    {
+      "titulo": "Cursos",
+      "url": "/cursos/"
+    },
+    {
+      "titulo": "Centros",
+      "url": "/centros/"
+    },
+    {
+      "titulo": "Acerca de",
+      "url": "/acerca/"
+    }
+  ]
+}

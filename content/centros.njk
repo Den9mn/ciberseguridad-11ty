@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: Centros
+permalink: /centros/index.html
+---
+<div class="grid">
+  {% for centro in collections.centros %}
+    <div class="card">
+      <h3><a href="{{ centro.url }}">{{ centro.data.nombre }}</a></h3>
+      <p class="muted">{{ centro.data.ciudad or "" }}{% if centro.data.ciudad and centro.data.comunidad %}, {% endif %}{{ centro.data.comunidad or "" }}</p>
+    </div>
+  {% endfor %}
+</div>

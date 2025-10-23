@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: Cursos
+permalink: /cursos/index.html
+---
+<div class="grid">
+  {% for curso in collections.cursos %}
+    <div class="card">
+      <h3><a href="{{ curso.url }}">{{ curso.data.titulo }}</a></h3>
+      <p class="muted">Nivel: {{ curso.data.nivel or "N/D" }} · Modalidad: {{ curso.data.modalidad or "N/D" }}</p>
+    </div>
+  {% endfor %}
+</div>

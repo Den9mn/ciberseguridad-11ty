@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<div class="breadcrumb"><a href="/">Inicio</a> / <a href="/centros/">Centros</a> / {{ nombre }}</div>
+<article>
+  <h1>{{ nombre }}</h1>
+  {% if ciudad or comunidad %}
+    <p class="muted">{{ ciudad or "" }}{% if ciudad and comunidad %}, {% endif %}{{ comunidad or "" }}</p>
+  {% endif %}
+  {% if web %}<p><a href="{{ web }}" target="_blank" rel="noopener">Sitio web ↗</a></p>{% endif %}
+  <div class="content">
+    {{ content | safe }}
+  </div>
+</article>

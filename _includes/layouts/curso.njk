@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+<div class="breadcrumb"><a href="/">Inicio</a> / <a href="/cursos/">Cursos</a> / {{ titulo }}</div>
+<article>
+  <h1>{{ titulo }}</h1>
+  <p class="muted">
+    Nivel: {{ nivel or "N/D" }} · Modalidad: {{ modalidad or "N/D" }} · Duración: {{ duracion or "N/D" }}
+  </p>
+  {% if certificacion %}<p><span class="tag">Certificación: {{ certificacion }}</span></p>{% endif %}
+  {% if centro %}<p>Centro: <a href="/centros/{{ centro | slug }}/">{{ centro }}</a></p>{% endif %}
+  <div class="content">
+    {{ content | safe }}
+  </div>
+  {% if url %}<p><a href="{{ url }}" target="_blank" rel="noopener">Más info oficial ↗</a></p>{% endif %}
+</article>

@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: Inicio
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>Formación en Ciberseguridad en España</h1>
+    <p class="muted">Explora cursos, centros y recursos para empezar o avanzar tu carrera en ciberseguridad.</p>
+  </div>
+</section>
+
+<h2>Cursos destacados</h2>
+<div class="grid">
+  {% for curso in collections.cursos | slice(0,6) %}
+    <div class="card">
+      <h3><a href="{{ curso.url }}">{{ curso.data.titulo }}</a></h3>
+      <p class="muted">Nivel: {{ curso.data.nivel or "N/D" }} · Modalidad: {{ curso.data.modalidad or "N/D" }}</p>
+    </div>
+  {% endfor %}
+</div>
+
+<h2>Centros</h2>
+<div class="grid">
+  {% for centro in collections.centros | slice(0,6) %}
+    <div class="card">
+      <h3><a href="{{ centro.url }}">{{ centro.data.nombre }}</a></h3>
+      <p class="muted">{{ centro.data.ciudad or "" }}{% if centro.data.ciudad and centro.data.comunidad %}, {% endif %}{{ centro.data.comunidad or "" }}</p>
+    </div>
+  {% endfor %}
+</div>
